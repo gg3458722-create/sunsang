@@ -1,7 +1,98 @@
 <!DOCTYPE html>
-<html>
-<head><title>個人主頁</title></head>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PORTFOLIO</title>
+  <!-- 引入時尚無襯線與襯線字體 -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: #0d0d0d; color: #f4f4f0; font-family: 'Inter', sans-serif; padding: 40px 20px; }
+    
+    header { text-align: center; margin-bottom: 60px; }
+    h1 { font-family: 'Cinzel', serif; font-size: 2.5rem; letter-spacing: 0.15em; text-transform: uppercase; }
+    p.subtitle { color: #888; font-size: 0.9rem; margin-top: 8px; letter-spacing: 0.1em; }
+
+    /* 作品牆模組 layout */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* 單一作品卡片模組 */
+    .portfolio-card {
+      background: #141414;
+      border: 1px solid #222;
+      overflow: hidden;
+      transition: transform 0.4s ease, border-color 0.4s ease;
+    }
+    .portfolio-card:hover {
+      transform: translateY(-5px);
+      border-color: #555;
+    }
+    .img-container { width: 100%; height: 380px; overflow: hidden; background-color: #1a1a1a; }
+    .img-container img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(30%); transition: filter 0.4s, transform 0.4s; }
+    .portfolio-card:hover img { filter: grayscale(0%); transform: scale(1.03); }
+    
+    .card-info { padding: 20px; }
+    .card-category { font-size: 0.75rem; color: #777; text-transform: uppercase; letter-spacing: 0.1em; }
+    .card-title { font-family: 'Cinzel', serif; font-size: 1.2rem; margin: 8px 0; color: #fff; }
+    .card-desc { font-size: 0.85rem; color: #aaa; line-height: 1.5; }
+  </style>
+</head>
 <body>
-  <h1>Hello World!</h1>
+
+  <header>
+    <h1>ARCHIVE</h1>
+    <p class="subtitle">SELECTED WORKS / EXHIBITION REVIEW</p>
+  </header>
+
+  <!-- 作品渲染目標區域 -->
+  <main class="gallery" id="portfolio-gallery"></main>
+
+  <script>
+    // 1. 【模塊化資料庫】未來要新增作品，只需要在這裡複製新增一組 { ... } 即可
+    const projects = [
+      {
+        title: "2024 Artisanal Collection",
+        category: "Fashion Review",
+        image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80",
+        description: "An analysis of contemporary haute couture structures and narrative runway design."
+      },
+      {
+        title: "Monochrome Spatial Study",
+        category: "Exhibition",
+        image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80",
+        description: "Exploring dark aesthetics and minimal spatial proportion through image curation."
+      },
+      {
+        title: "Virtual Asset Customization",
+        category: "Digital Art",
+        image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80",
+        description: "Interactive asset pipeline setup and motion tracking hardware visual experiments."
+      }
+    ];
+
+    // 2. 【自動渲染邏輯】將資料轉化為時尚卡片 HTML
+    const galleryElement = document.getElementById('portfolio-gallery');
+
+    galleryElement.innerHTML = projects.map(item => `
+      <article class="portfolio-card">
+        <div class="img-container">
+          <img src="${item.image}" alt="${item.title}" loading="lazy">
+        </div>
+        <div class="card-info">
+          <span class="card-category">${item.category}</span>
+          <h2 class="card-title">${item.title}</h2>
+          <p class="card-desc">${item.description}</p>
+        </div>
+      </article>
+    `).join('');
+  </script>
+
 </body>
 </html>
